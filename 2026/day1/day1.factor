@@ -1,4 +1,4 @@
-USING: assocs io kernel math math.parser math.statistics prettyprint sequences sorting formatting ;
+USING: assocs io kernel math math.parser math.statistics sequences sorting formatting ;
 
 IN: day1
 
