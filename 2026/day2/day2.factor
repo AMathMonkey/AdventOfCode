@@ -1,4 +1,4 @@
-USING: circular interpolate io kernel math math.statistics sequences sequences.extras sorting ;
+USING: circular interpolate io kernel math sequences sequences.extras sorting ;
 IN: day2
 
 : solve ( str -- n )
