@@ -1,12 +1,9 @@
-USING: assocs circular formatting io kernel math math.parser prettyprint sequences ;
-
+USING: circular interpolate io kernel math math.statistics sequences sequences.extras sorting ;
 IN: day2
 
-"roygbv" <circular>
-0
+: solve ( str -- n )
+    "roygbv" <circular> 0 rot
+    [ [ 1 + ] dip [ 2over nth-of = ] curry [ 1 + ] until ] each nip ;
 
-readln
-
-[ [ 1 + ] dip [ 2over swap nth = ] curry [ 1 + ] until ] each
-
-"Part 1: %s\n" printf drop
+readln dup [ "rvbgyo" index ] sort-by [ solve ] bi@
+"Part 1: ${}\nPart 2: ${}\n" interpolate
