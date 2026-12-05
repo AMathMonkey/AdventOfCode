@@ -1,4 +1,4 @@
-USING: grouping interpolate io kernel ranges sequences sequences.extras sequences.repeating sets ;
+USING: grouping interpolate io kernel ranges sequences sequences.extras sets ;
 IN: day4
 
 : fits? ( short long -- ? )
