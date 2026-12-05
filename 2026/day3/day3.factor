@@ -3,9 +3,9 @@ IN: day3
 
 :: get-tree-coords ( rows -- set )
     HS{ } clone :> tree-coords
-    rows [| row i | 
+    rows [| row i |
         row [| ch j |
-            ch CHAR: # = [ i j 2array tree-coords adjoin ] when 
+            ch CHAR: # = [ i j 2array tree-coords adjoin ] when
         ] each-index
     ] each-index
     tree-coords ;
@@ -17,12 +17,12 @@ IN: day3
     [ 2array tree-coords in? ] 2tri@ and and ;
 
 :: rotate ( top-left top-right bottom-right bottom-left -- top-left top-right' bottom-right' bottom-left' )
-    top-left 
+    top-left
     top-right first2 [ 1 + ] [ 1 - ] bi* 2array
     bottom-right first2 2 - 2array
     bottom-left first2 [ 1 - ] bi@ 2array ;
 
-[let 
+[let
     read-lines harvest dup get-tree-coords :> tree-coords
     dimension first2 :> ( rows cols )
     0 :> part1!

@@ -3,7 +3,7 @@ IN: day4
 
 : fits? ( short long -- ? )
     [ length cycle ] 2keep swap [ length [ group ] curry bi@ ] keep
-    length [ [ [ CHAR: ? pad-tail ] curry change-last ] keepd flip ] curry bi@ 
+    length [ [ [ CHAR: ? pad-tail ] curry change-last ] keepd flip ] curry bi@
     [ append fast-set [ cardinality 1 = ] [ cardinality 2 = ] [ CHAR: ? swap in? ] tri and or ] 2all? ;
 
 : min-length ( str -- n )
