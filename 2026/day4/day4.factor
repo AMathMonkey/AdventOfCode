@@ -1,17 +1,18 @@
-USING: kernel io math.combinatorics ranges sequences sequences.extras interpolate sequences.repeating ;
+USING: kernel io math.combinatorics ranges sequences sequences.extras interpolate sequences.repeating combinators.short-circuit ;
 IN: day4
 
 : repeated= ( short long -- ? )
-[ length cycle ] [ nip sequence= ] 2bi ;
+[ length cycle ] keep [ { [ nip CHAR: ? = ] [ = ] } 2|| ] 2all? ;
 
-: min-repeat-length ( filled -- n )
- dup length [1..b] [ dupd head-slice swap repeated= ] with find nip ;
+: fill-in ( args template -- str )
+[ dup CHAR: ? = [ drop unclip ] when ] map nip ;
 
-:: fill-in ( template args! -- str )
-template [ dup CHAR: ? = [ drop args unclip swap args! ] when ] map ;
+: min-length ( template -- n )
+ dup length [1..b] [ 
+    dupd head dup [ CHAR: ? = ] count
+    [ 0 = ] [ drop 1 "X" ] [ "roygbv" ] 1if 
+    swap rot roll '[ _ fill-in _ repeated= ] find-selection 
+] with find nip ;
 
-MEMO: min-length ( template -- n )
- dup [ CHAR: ? = ] count "roygbv" swap all-selections [ { "" } ] when-empty [ fill-in min-repeat-length ] with map-minimum ;
-
-read-lines harvest [ min-length ] map-sum
-"Part 1: ${}\n" interpolate
+read-lines harvest [ [ min-length ] map-sum ] [ "" join drop "unimplemented" ] bi
+"Part 1: ${}\nPart 2: ${}\n" interpolate
