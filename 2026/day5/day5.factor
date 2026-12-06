@@ -14,7 +14,7 @@ GENERIC: run-func ( n func -- n' )
 M: f-convert-to-oct run-func
     drop >oct dec> ;
 M: f-backspace run-func
-    drop >dec but-last [ "0" ] [ ] if-empty dec> ;
+    drop >dec but-last [ "0" ] when-empty dec> ;
 M: f-append run-func
     a>> [ >dec ] dip append dec> ;
 M: f-multiply run-func
@@ -35,7 +35,18 @@ M: f-substitute run-func
         [ "->" split1 f-substitute boa ]
     } cond* ;
 
-readln split-words [ parse-func ] map
-3 [0..b] [ all-selections ] with map-concat
-[ 0 [ run-func ] reduce ] map members sum "unimplemented"
-"Part 1: ${}\nPart 2: ${}\n" interpolate
+[let
+    readln split-words [ parse-func ] map
+    [
+        3 [0..b] [ all-selections ] with map-concat
+        [ 0 [ run-func ] reduce ] map members sum
+    ] [| operations |
+        HS{ } clone :> visited
+        HS{ 0 } clone :> result
+        [ visited result [ cardinality ] bi@ = ] 
+        [ result members [ [ operations [ dupd run-func [ nip 9999 > ] most result adjoin ] with each ] [ visited adjoin ] bi ] each ] 
+        until 
+        result members sum
+    ] bi
+    "Part 1: ${}\nPart 2: ${}\n" interpolate
+]
