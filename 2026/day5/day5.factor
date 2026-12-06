@@ -35,18 +35,21 @@ M: f-substitute run-func
         [ "->" split1 f-substitute boa ]
     } cond* ;
 
-[let
-    readln split-words [ parse-func ] map
+readln split-words [ parse-func ] map
+[
+    3 [0..b] [ all-selections ] with map-concat
+    [ 0 [ run-func ] reduce ] map members sum
+] [
+    HS{ } clone
+    HS{ 0 } clone
+    [ 2dup [ cardinality ] bi@ = ]
     [
-        3 [0..b] [ all-selections ] with map-concat
-        [ 0 [ run-func ] reduce ] map members sum
-    ] [| operations |
-        HS{ } clone :> visited
-        HS{ 0 } clone :> result
-        [ visited result [ cardinality ] bi@ = ] 
-        [ result members [ [ operations [ dupd run-func [ nip 9999 > ] most result adjoin ] with each ] [ visited adjoin ] bi ] each ] 
-        until 
-        result members sum
-    ] bi
-    "Part 1: ${}\nPart 2: ${}\n" interpolate
-]
+        dup members [
+            [ reach [ dupd run-func [ nip 9999 > ] most over adjoin ] with each ]
+            [ pick adjoin ]
+            bi
+        ] each
+    ] until
+    2nip members sum
+] bi
+"Part 1: ${}\nPart 2: ${}\n" interpolate
