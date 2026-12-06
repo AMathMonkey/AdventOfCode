@@ -42,14 +42,14 @@ readln split-words [ parse-func ] map
 ] [
     HS{ } clone
     HS{ 0 } clone
-    [ 2dup [ cardinality ] bi@ = ]
+    [ 2dup swap diff members dup null? ]
     [
-        2dup swap diff members [
+        [
             [ reach [ run-func [ 9999 > ] [ drop ] [ over adjoin ] 1if ] with each ]
             [ pick adjoin ]
             bi
         ] each
-    ] until
+    ] until drop
     2nip members sum
 ] bi
 "Part 1: ${}\nPart 2: ${}\n" interpolate
