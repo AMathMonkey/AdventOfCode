@@ -45,7 +45,7 @@ readln split-words [ parse-func ] map
     [ 2dup [ cardinality ] bi@ = ]
     [
         dup members [
-            [ reach [ dupd run-func [ nip 9999 > ] most over adjoin ] with each ]
+            [ reach [ run-func [ 9999 > ] [ drop ] [ over adjoin ] 1if ] with each ]
             [ pick adjoin ]
             bi
         ] each
