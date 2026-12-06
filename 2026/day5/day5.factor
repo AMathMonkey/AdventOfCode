@@ -44,7 +44,7 @@ readln split-words [ parse-func ] map
     HS{ 0 } clone
     [ 2dup [ cardinality ] bi@ = ]
     [
-        dup members [
+        2dup swap diff members [
             [ reach [ run-func [ 9999 > ] [ drop ] [ over adjoin ] 1if ] with each ]
             [ pick adjoin ]
             bi
