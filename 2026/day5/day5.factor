@@ -42,9 +42,9 @@ readln split-words [ parse-func ] map
 ] [
     HS{ } clone
     HS{ 0 } clone
-    [ 2dup swap diff members dup null? ]
+    [ 2dup swap diff dup null? ]
     [
-        [
+        members [
             [ reach [ run-func [ 9999 > ] [ drop ] [ over adjoin ] 1if ] with each ]
             [ pick adjoin ]
             bi
